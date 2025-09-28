@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FoodExpress</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>FoodExpress Admin</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="/admin/dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="/" class="nav-link">View Site</a>
+                <div class="auth-buttons">
+                    <div id="user-menu" class="user-menu">
+                        <span id="user-name"></span>
+                        <button id="logout-btn" class="btn btn-outline">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="admin-container">
+            <aside class="admin-sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#dashboard" class="sidebar-link active">Dashboard</a>
+                    <a href="#restaurants" class="sidebar-link">Restaurants</a>
+                    <a href="#menu-items" class="sidebar-link">Menu Items</a>
+                    <a href="#orders" class="sidebar-link">Orders</a>
+                </nav>
+            </aside>
+
+            <div class="admin-content">
+                <div id="dashboard" class="tab-content active">
+                    <h1>Dashboard Overview</h1>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Orders</h3>
+                            <p id="total-orders">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Revenue</h3>
+                            <p id="total-revenue">$0.00</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Restaurants</h3>
+                            <p id="total-restaurants">0</p>
+                        </div>
+                    </div>
+
+                    <div class="recent-orders">
+                        <h2>Recent Orders</h2>
+                        <div id="recent-orders-list">
+                            <!-- Recent orders will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="restaurants" class="tab-content">
+                    <h1>Restaurant Management</h1>
+                    <button id="add-restaurant-btn" class="btn btn-primary">Add Restaurant</button>
+                    <div id="restaurants-list">
+                        <!-- Restaurants will be loaded here -->
+                    </div>
+                </div>
+
+                <div id="menu-items" class="tab-content">
+                    <h1>Menu Item Management</h1>
+                    <button id="add-menu-item-btn" class="btn btn-primary">Add Menu Item</button>
+                    <div id="menu-items-list">
+                        <!-- Menu items will be loaded here -->
+                    </div>
+                </div>
+
+                <div id="orders" class="tab-content">
+                    <h1>Order Management</h1>
+                    <div id="orders-list">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Restaurant Modal -->
+    <div id="restaurant-modal" class="modal">
+        <div class="modal-content">
+            <h2>Add Restaurant</h2>
+            <form id="restaurant-form">
+                <div class="form-group">
+                    <label for="restaurant-name">Name</label>
+                    <input type="text" id="restaurant-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="restaurant-description">Description</label>
+                    <textarea id="restaurant-description" name="description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="restaurant-address">Address</label>
+                    <input type="text" id="restaurant-address" name="address" required>
+                </div>
+                <div class="form-group">
+                    <label for="restaurant-phone">Phone</label>
+                    <input type="tel" id="restaurant-phone" name="phone" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('restaurant-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Restaurant</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - FoodExpress</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>FoodExpress</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/menu.html" class="nav-link">Menu</a>
+                <a href="/cart.html" class="nav-link active">Cart (<span id="cart-count">0</span>)</a>
+                <div class="auth-buttons">
+                    <button id="login-btn" class="btn btn-outline">Login</button>
+                    <button id="register-btn" class="btn btn-primary">Register</button>
+                    <div id="user-menu" class="user-menu" style="display: none;">
+                        <span id="user-name"></span>
+                        <button id="logout-btn" class="btn btn-outline">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="cart-section">
+            <div class="container">
+                <h1>Your Shopping Cart</h1>
+                
+                <div id="cart-empty" class="empty-cart" style="display: none;">
+                    <h3>Your cart is empty</h3>
+                    <p>Browse our menu and add some delicious items!</p>
+                    <a href="/menu.html" class="btn btn-primary">Browse Menu</a>
+                </div>
+
+                <div id="cart-items">
+                    <!-- Cart items will be loaded here -->
+                </div>
+
+                <div id="cart-total" class="cart-total" style="display: none;">
+                    <h3>Total: $<span id="total-amount">0.00</span></h3>
+                    <button id="checkout-btn" class="btn btn-primary">Proceed to Checkout</button>
+                </div>
+
+                <div id="checkout-form" class="checkout-form" style="display: none;">
+                    <h2>Delivery Information</h2>
+                    <form id="delivery-form">
+                        <div class="form-group">
+                            <label for="delivery-address">Delivery Address</label>
+                            <input type="text" id="delivery-address" name="deliveryAddress" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zipcode">Zip Code</label>
+                            <input type="text" id="zipcode" name="zipCode" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="special-instructions">Special Instructions</label>
+                            <textarea id="special-instructions" name="specialInstructions" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Place Order</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/cart.js"></script>
+</body>
+</html>
